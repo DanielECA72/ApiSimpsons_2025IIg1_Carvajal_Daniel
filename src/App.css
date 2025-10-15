@@ -1,0 +1,296 @@
+/* === RESET GENERAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(circle at top, #2c2c2c 0%, #1b1b1b 100%);
+  color: #fff;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === NAVBAR === */
+.navbar {
+  background-color: #ffd90f;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  margin: 1rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+}
+
+.navbar h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.navbar nav a {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.3rem 0.5rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  text-decoration: underline;
+}
+
+/* === CONTENIDO === */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+/* === HOME === */
+.home {
+  text-align: center;
+  max-width: 700px;
+  margin-top: 4rem;
+  padding: 1rem;
+}
+
+.home h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #ffd90f;
+}
+
+.home p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* === GRID DE PERSONAJES === */
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+.character-card {
+  background-color: #2b2b2b;
+  border-radius: 12px;
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.character-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 12px rgba(255, 217, 15, 0.3);
+}
+
+.character-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.character-card h3 {
+  margin-top: 0.5rem;
+  color: #ffd90f;
+}
+
+.character-card p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* === BOTONES === */
+.btn {
+  background-color: #ffd90f;
+  color: black;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #ffcc00;
+  transform: translateY(-2px);
+}
+
+/* === DETALLE DE PERSONAJE === */
+.character-detail {
+  max-width: 600px;
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1rem;
+}
+
+.character-detail h2 {
+  color: #ffd90f;
+}
+
+.character-detail img {
+  width: 80%;
+  border-radius: 10px;
+  margin: 1rem 0;
+}
+
+/* === LOCATIONS & EPISODES === */
+.locations, .episodes {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.locations h2,
+.episodes h2 {
+  color: #ffd90f;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* === RESPONSIVIDAD === */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .navbar h1 {
+    font-size: 1.5rem;
+  }
+
+  .character-card img {
+    height: 200px;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    margin: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .navbar nav {
+    gap: 0.5rem;
+  }
+
+  .home h2 {
+    font-size: 1.7rem;
+  }
+
+  .character-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-card img {
+    height: 180px;
+  }
+}
+.episode-list, .location-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.episode-card, .location-card {
+  background-color: #2b2b2b;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.episode-card:hover, .location-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 5px 10px rgba(255,217,15,0.3);
+}
+
+.episode-card h3, .location-card h3 {
+  color: #ffd90f;
+  margin-bottom: 0.5rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.pagination button {
+  background-color: #ffd90f;
+  color: black;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.pagination button:hover {
+  background-color: #ffcc00;
+}
+
+.pagination button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+  color: #333;
+}
+
+.phrases {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.phrases h3 {
+  color: #ffd90f;
+  margin-bottom: 0.5rem;
+}
+
+.phrases ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
